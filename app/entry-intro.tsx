@@ -1,6 +1,22 @@
+'use client';
+
+import { useState } from 'react';
+
+/* oxlint-disable next/no-img-element */
 export function EntryIntro() {
+  const [dismissed, setDismissed] = useState(false);
+
+  if (dismissed) return null;
+
   return (
-    <div className="entry-intro" aria-hidden="true">
+    <div
+      className="entry-intro"
+      aria-hidden="true"
+      onClick={() => setDismissed(true)}
+      onAnimationEnd={(event) => {
+        if (event.animationName === 'entry-intro-exit') setDismissed(true);
+      }}
+    >
       <div className="entry-intro-glow" />
 
       <div className="entry-intro-stage">

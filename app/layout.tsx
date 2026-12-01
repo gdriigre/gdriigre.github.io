@@ -3,8 +3,8 @@ import './globals.css';
 import SplashCursor from './splash-cursor';
 
 export const metadata: Metadata = {
-  title: '谢达 XIE DA — AI 内容制作与 AIGC 视频',
-  description: '谢达的个人作品集：短视频剪辑、即梦 AI 视频制作与环境艺术设计基础。',
+  title: '谢达 XIE DA — AI 应用落地 · 小程序/网页与 AIGC 创作',
+  description: '谢达的个人作品集：结合 GPT / Claude 等 AI 能力推进微信小程序、网页、桌面自动化工具与 AIGC 视觉视频落地。',
   icons: { icon: '/favicon.svg' },
 };
 

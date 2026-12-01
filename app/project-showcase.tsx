@@ -2,7 +2,7 @@
 
 /* oxlint-disable next/no-img-element */
 /* oxlint-disable jsx-a11y/media-has-caption -- Both source videos include burned-in Chinese subtitles. */
-import { ArrowLeft, ArrowUpRight, Check, X } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Check, ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, WheelEvent as ReactWheelEvent } from 'react';
 
@@ -70,13 +70,13 @@ const projects: Project[] = [
     imageAlt: '小达朝饭点菜小程序首页，展示湖南家常菜、口味分类和点菜入口',
     imageClass: 'project-image-ordering',
     description: '为家人朋友制作的点菜小程序，包含 18 道湖南家常菜、辣度选择、收藏和多人共享菜单。',
-    responsibility: '需求设计、视觉方向、AI 协同开发与上线推进',
-    tags: ['微信原生', 'CloudBase', 'AI 协作'],
+    responsibility: '需求设计、视觉方向、GPT / Claude 协同开发与上线推进',
+    tags: ['微信原生', 'CloudBase', 'AI Coding'],
     detail: {
-      intro: '从“今天吃什么”这个真实需求出发，把选菜、口味和家庭菜单放进一个轻量的小程序里。',
+      intro: '从“今天吃什么”这个真实需求出发，把选菜、口味和家庭菜单放进一个轻量的小程序里，并完成线上发布。',
       goal: '减少来回问菜和重复确认，让家人能直观看菜、选辣度，并共同维护当天菜单。',
       features: ['18 道湖南家常菜分类浏览', '每份菜可单独选择辣度', '菜品详情与食材说明', '收藏、共享与菜单确认流程'],
-      process: ['梳理家庭点菜场景与信息层级', '确定暖色餐饮视觉和卡片交互', '配合 AI 完成开发、测试与上线'],
+      process: ['梳理家庭点菜场景与信息层级', '确定暖色餐饮视觉和卡片交互', '结合 GPT / Claude 与微信云开发完成编码、调试与上线'],
       gallery: [
         { src: '/projects/xiaoda-ordering.webp', alt: '小达朝饭首页与菜品列表', caption: '首页 · 分类浏览与家庭菜单', className: 'detail-image-top' },
         { src: '/projects/details/ordering-detail.webp', alt: '农家小炒肉菜品详情', caption: '菜品详情 · 食材与口味说明' },
@@ -103,7 +103,6 @@ const projects: Project[] = [
       gallery: [
         { src: '/projects/manio-nail.webp', alt: 'Manio 美甲选款首页', caption: '选款首页 · 分类、搜索与推荐', className: 'detail-image-top' },
         { src: '/projects/details/nail-cat-eye.webp', alt: 'Manio 猫眼款式内容图', caption: '内容素材 · 猫眼款式' },
-        { src: '/projects/details/nail-gradient.webp', alt: 'Manio 渐变款式内容图', caption: '内容素材 · 渐变款式' },
       ],
     },
   },
@@ -187,13 +186,13 @@ const projects: Project[] = [
     imageAlt: '短视频综合工作台界面，左侧集中显示抖音和视频号账号，右侧提供打开、新增与重命名操作',
     imageClass: 'project-image-workspace',
     description: '为公司多平台账号搭建统一入口，集中管理 6 个抖音与 2 个视频号账号，减少重复登录和切换串号。',
-    responsibility: '需求梳理、账号工作流设计、AI 协同开发与落地使用',
-    tags: ['多账号管理', '桌面工具', '流程自动化'],
+    responsibility: '需求梳理、账号工作流设计、GPT / Claude 协同开发与落地使用',
+    tags: ['多账号管理', 'Windows 桌面工具', 'AI Coding'],
     detail: {
       intro: '把分散在抖音和微信视频号的公司账号集中到一个桌面工作台，每个账号保留独立登录环境，从同一入口快速进入对应创作后台。',
       goal: '降低多账号内容发布时反复查找、重复登录和账号混用的成本，让运营人员更快进入正确账号的发布环境。',
-      features: ['统一管理 8 个账号入口', '覆盖 6 个抖音与 2 个视频号账号', '每个账号独立保存浏览器登录状态', '支持打开选中、批量打开、新增与重命名'],
-      process: ['梳理公司多平台账号与日常发布流程', '为每个账号建立互不混用的独立浏览器环境', '封装为可直接运行的 Windows 工作台并投入使用'],
+      features: ['统一管理 8 个账号入口', '覆盖 6 个抖音与 2 个视频号账号', '每个账号独立保存浏览器会话与登录态', '支持打开选中、批量打开、新增与重命名'],
+      process: ['梳理公司多平台账号与日常发布流程', '结合 AI 协同开发为每个账号建立互不串号的独立浏览器环境', '封装为可直接运行的 Windows 工作台并投入日常运营使用'],
       gallery: [
         { src: '/projects/short-video-workspace.png', alt: '短视频综合工作台完整界面', caption: '工作台总览 · 账号列表与快捷操作', className: 'detail-image-contain' },
       ],
@@ -273,7 +272,7 @@ const projects: Project[] = [
 const miniPrograms = projects.slice(0, 3);
 const videoProjects = [projects[6]];
 const visualProjects = [projects[4], projects[7]];
-const automationProjects = [projects[3], projects[5]];
+const automationProjects = [projects[5], projects[3]];
 
 const miniProgramCollection: ProjectCollection = {
   title: '小程序 · 产品体验',
@@ -323,7 +322,7 @@ const automationCollection: ProjectCollection = {
   items: automationProjects,
 };
 
-const showcaseItems: ShowcaseItem[] = [miniProgramCollection, videoCollection, visualCollection, automationCollection];
+const showcaseItems: ShowcaseItem[] = [miniProgramCollection, automationCollection, visualCollection, videoCollection];
 
 function isProjectCollection(item: ShowcaseItem): item is ProjectCollection {
   return 'items' in item;
@@ -332,9 +331,11 @@ function isProjectCollection(item: ShowcaseItem): item is ProjectCollection {
 export function ProjectShowcase() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedCollection, setSelectedCollection] = useState<ProjectCollection | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const stackRef = useRef<HTMLDivElement>(null);
   const lastRailJumpRef = useRef(0);
   const modalOpen = Boolean(selectedProject || selectedCollection);
+  const activeGallery = selectedProject?.detail?.gallery ?? [];
 
   useEffect(() => {
     const stack = stackRef.current;
@@ -411,7 +412,22 @@ export function ProjectShowcase() {
 
   useEffect(() => {
     if (!modalOpen) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
+    const handleKeys = (event: KeyboardEvent) => {
+      if (lightboxIndex !== null && activeGallery.length > 0) {
+        if (event.key === 'Escape') {
+          setLightboxIndex(null);
+          return;
+        }
+        if (event.key === 'ArrowRight') {
+          setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % activeGallery.length));
+          return;
+        }
+        if (event.key === 'ArrowLeft') {
+          setLightboxIndex((prev) => (prev === null ? null : (prev - 1 + activeGallery.length) % activeGallery.length));
+          return;
+        }
+        return;
+      }
       if (event.key !== 'Escape') return;
       if (selectedProject && selectedCollection) {
         setSelectedProject(null);
@@ -420,17 +436,18 @@ export function ProjectShowcase() {
         setSelectedCollection(null);
       }
     };
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
-  }, [modalOpen, selectedCollection, selectedProject]);
+    window.addEventListener('keydown', handleKeys);
+    return () => window.removeEventListener('keydown', handleKeys);
+  }, [activeGallery.length, lightboxIndex, modalOpen, selectedCollection, selectedProject]);
 
   const closeAllProjects = () => {
+    setLightboxIndex(null);
     setSelectedProject(null);
     setSelectedCollection(null);
   };
 
   const jumpPastProjects = (direction: 'up' | 'down') => {
-    const target = document.getElementById(direction === 'down' ? 'about' : 'projects');
+    const target = document.getElementById(direction === 'down' ? 'ai-work' : 'projects');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     target?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   };
@@ -453,8 +470,22 @@ export function ProjectShowcase() {
             <p className="eyebrow">02 — SELECTED WORK</p>
             <h2 id="projects-title">把想法，做成能用的东西<span>。</span></h2>
           </div>
-          <p>8 个真实作品已整理成 4 个方向。先选择分类，再进入具体项目，查看页面、成片和完整创作过程。</p>
+          <p>8 个真实作品按 4 个方向整理。可以直接点击下方标签直达对应分类，或向下滑动逐个翻阅完整创作过程。</p>
         </div>
+        <nav className="project-quick-bar" aria-label="快速切换作品分类">
+          {showcaseItems.map((item, index) => (
+            <button
+              key={`quick-${item.title}`}
+              type="button"
+              className="project-quick-pill"
+              onClick={() => isProjectCollection(item) ? setSelectedCollection(item) : setSelectedProject(item)}
+            >
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <strong>{item.title}</strong>
+              <small>{item.stage}</small>
+            </button>
+          ))}
+        </nav>
         <div className="project-stage">
           <div className="project-grid" ref={stackRef}>
             {showcaseItems.map((item, index) => (
@@ -504,7 +535,7 @@ export function ProjectShowcase() {
           <button
             className="project-scroll-rail"
             type="button"
-            aria-label="跳过作品，前往关于我"
+            aria-label="跳过作品，前往 AI 视频作品展"
             onClick={() => jumpPastProjects('down')}
             onWheel={handleRailWheel}
           >
@@ -575,10 +606,18 @@ export function ProjectShowcase() {
             </div>
 
             {selectedProject.detail.gallery.length > 0 && (
-              <div className={`project-detail-gallery${selectedProject.detail.gallery.length === 1 ? ' is-single' : ''}${selectedProject.detail.galleryClassName ? ` ${selectedProject.detail.galleryClassName}` : ''}`}>
-                {selectedProject.detail.gallery.map((item) => (
+              <div className={`project-detail-gallery${selectedProject.detail.gallery.length === 1 ? ' is-single' : ''}${selectedProject.detail.gallery.length === 2 ? ' is-double' : ''}${selectedProject.detail.galleryClassName ? ` ${selectedProject.detail.galleryClassName}` : ''}`}>
+                {selectedProject.detail.gallery.map((item, galleryIdx) => (
                   <figure key={item.src}>
-                    <div><img className={item.className} src={item.src} alt={item.alt} loading="lazy" /></div>
+                    <button
+                      type="button"
+                      className="project-gallery-zoom-btn"
+                      onClick={() => setLightboxIndex(galleryIdx)}
+                      aria-label={`放大查看：${item.caption}`}
+                    >
+                      <img className={item.className} src={item.src} alt={item.alt} loading="lazy" />
+                      <span className="project-gallery-zoom-badge" aria-hidden="true"><ZoomIn size={15} /><span>放大</span></span>
+                    </button>
                     <figcaption>{item.caption}</figcaption>
                   </figure>
                 ))}
@@ -617,6 +656,42 @@ export function ProjectShowcase() {
               </section>
             </div>
           </article>
+        </dialog>
+      )}
+
+      {lightboxIndex !== null && activeGallery[lightboxIndex] && (
+        <dialog className="project-lightbox" open aria-modal="true" aria-label={activeGallery[lightboxIndex].caption}>
+          <button className="project-lightbox-backdrop" type="button" onClick={() => setLightboxIndex(null)} aria-label="关闭大图预览" />
+          <div className="project-lightbox-stage">
+            <button className="project-lightbox-close" type="button" onClick={() => setLightboxIndex(null)} aria-label="关闭大图预览"><X size={22} /></button>
+            {activeGallery.length > 1 && (
+              <button
+                className="project-lightbox-nav is-prev"
+                type="button"
+                onClick={() => setLightboxIndex((lightboxIndex - 1 + activeGallery.length) % activeGallery.length)}
+                aria-label="上一张图片"
+              >
+                <ChevronLeft size={24} />
+              </button>
+            )}
+            <figure className="project-lightbox-figure">
+              <img src={activeGallery[lightboxIndex].src} alt={activeGallery[lightboxIndex].alt} />
+              <figcaption>
+                <span>{activeGallery[lightboxIndex].caption}</span>
+                {activeGallery.length > 1 && <small>{lightboxIndex + 1} / {activeGallery.length}</small>}
+              </figcaption>
+            </figure>
+            {activeGallery.length > 1 && (
+              <button
+                className="project-lightbox-nav is-next"
+                type="button"
+                onClick={() => setLightboxIndex((lightboxIndex + 1) % activeGallery.length)}
+                aria-label="下一张图片"
+              >
+                <ChevronRight size={24} />
+              </button>
+            )}
+          </div>
         </dialog>
       )}
     </>

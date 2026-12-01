@@ -47,18 +47,28 @@
 @media (max-width: 760px) {
   .gooey-nav-container.main-nav { font-size: 13px; flex-shrink: 1; }
   .gooey-nav-container ul { gap: 5px; }
-  .gooey-nav-container.main-nav a { padding-inline: 9px; }
+  .gooey-nav-container.main-nav a { min-height: 38px; padding: 8px 11px; }
 }
 @media (max-width: 560px) {
-  .site-header:has(.gooey-nav-container) { min-height: 77px; height: auto; padding-block: 16px; }
-  .gooey-nav-container.main-nav { font-size: 12px; }
-  .gooey-nav-container ul { gap: 1px; justify-content: flex-end; }
-  .gooey-nav-container.main-nav a { padding-inline: 4px; }
+  .site-header:has(.gooey-nav-container) { min-height: 70px; height: auto; padding-block: 14px; gap: 10px; }
+  .gooey-nav-container.main-nav {
+    font-size: 12px;
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-block: 4px;
+  }
+  .gooey-nav-container.main-nav::-webkit-scrollbar { display: none; }
+  .gooey-nav-container ul { flex-wrap: nowrap; width: max-content; gap: 4px; justify-content: flex-start; margin-left: auto; }
+  .gooey-nav-container.main-nav a { min-height: 34px; padding: 6px 11px; }
 }
 @media (max-width: 360px) {
   .gooey-nav-container.main-nav { font-size: 11px; }
-  .gooey-nav-container ul { gap: 0; }
-  .gooey-nav-container.main-nav a { padding-inline: 2px; }
+  .gooey-nav-container ul { gap: 2px; }
+  .gooey-nav-container.main-nav a { min-height: 32px; padding: 5px 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gooey-effect { display: none; }

@@ -27,7 +27,7 @@ export function AiVideoGallery() {
             <video
               controls
               playsInline
-              preload="none"
+              preload="metadata"
               poster={`/projects/ai-video/${video.file}.jpg`}
               aria-label={`播放${video.title}`}
               onPlay={pauseOtherVideos}

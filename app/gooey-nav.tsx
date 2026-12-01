@@ -68,7 +68,12 @@ export default function GooeyNav() {
       if (!container || !link) return;
       const root = container.getBoundingClientRect();
       const rect = link.getBoundingClientRect();
-      setBox({ left: rect.left - root.left, top: rect.top - root.top, width: rect.width, height: rect.height });
+      setBox({
+        left: rect.left - root.left + container.scrollLeft,
+        top: rect.top - root.top + container.scrollTop,
+        width: rect.width,
+        height: rect.height,
+      });
     };
     updateEffectPosition();
     const observer = new ResizeObserver(updateEffectPosition);
@@ -93,8 +98,8 @@ export default function GooeyNav() {
       const root = container.getBoundingClientRect();
       const rect = event.currentTarget.getBoundingClientRect();
       setBox({
-        left: rect.left - root.left,
-        top: rect.top - root.top,
+        left: rect.left - root.left + container.scrollLeft,
+        top: rect.top - root.top + container.scrollTop,
         width: rect.width,
         height: rect.height,
       });
