@@ -133,8 +133,8 @@ export default function Home() {
           <div className="ai-work-copy">
             <p className="eyebrow">03 — AI VIDEO SHOWCASE</p>
             <h2 id="ai-work-title">AI 视频作品展<span>。</span></h2>
-            <p>用即梦 AI 探索宠物内容的不同表达。从人物情景、角色互动到产品与视觉特效，记录创意变成画面的过程。</p>
-            <div className="tool-tags"><span>即梦 AI</span><span>场景构思</span><span>角色互动</span><span>视觉特效</span><span>产品镜头</span></div>
+            <p>用即梦 AI 探索多元商业内容表达，覆盖国风 3D 连续动画、绿茵场创意大片、写实有声对话与产品视觉特效，完整呈现从首帧控制、角色一致性到成片节奏的实战能力。</p>
+            <div className="tool-tags"><span>即梦 AI</span><span>国风 3D 动画</span><span>体育创意大片</span><span>写实有声对话</span><span>首帧一致性</span><span>视觉特效</span></div>
           </div>
           <AiVideoGallery />
         </section>
@@ -199,7 +199,7 @@ export default function Home() {
           <ContactCards />
           <a className="resume-file-card" href="#ai-work" aria-label="查看 AI 视频作品">
             <span className="resume-folder-icon" aria-hidden="true"><Film size={88} strokeWidth={1.35} /></span>
-            <span className="resume-file-info"><span className="resume-file-type">AI VIDEO</span><strong>谢达 · AI 视频制作</strong><span className="resume-file-meta">5 条精选视频 · 观看作品</span></span>
+            <span className="resume-file-info"><span className="resume-file-type">AI VIDEO</span><strong>谢达 · AI 视频作品展</strong><span className="resume-file-meta">11 条精选视频 · 国风 3D / 体育大片 / 写实对话 / 视觉特效</span></span>
             <span className="resume-file-open" aria-hidden="true"><ArrowUpRight size={25} /></span>
           </a>
         </section>

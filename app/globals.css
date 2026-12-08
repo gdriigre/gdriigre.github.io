@@ -458,10 +458,18 @@ a:focus-visible, button:focus-visible { outline: 3px solid #b65ade; outline-offs
 .ai-work-copy h2 { margin: 0 0 15px; font-size: clamp(30px, 4vw, 46px); letter-spacing: -1.5px; line-height: 1.2; }
 .ai-work-copy h2 span { color: #ad59d1; }
 .ai-work-copy p:not(.eyebrow) { max-width: 680px; color: #736a7a; font-size: 15px; line-height: 1.9; }
-.ai-video-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+.ai-video-shell { margin-top: 24px; }
+.ai-video-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.ai-video-filter-pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border: 1px solid #e6dced; border-radius: 999px; background: #ffffffe6; color: #675773; font-size: 13px; font-weight: 600; cursor: pointer; transition: transform .2s ease, border-color .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+.ai-video-filter-pill:hover { transform: translateY(-2px); border-color: #c89ae0; color: #4d355d; }
+.ai-video-filter-pill small { padding: 2px 7px; border-radius: 999px; background: #f3eaf9; color: #8c64a3; font-size: 11px; font-weight: 700; }
+.ai-video-filter-pill.is-active { border-color: #af53d4; background: linear-gradient(110deg, #c164e3, #a34fd2); color: #fff; box-shadow: 0 10px 22px -12px #a64fd4; }
+.ai-video-filter-pill.is-active small { background: #ffffff2e; color: #fff; }
+.ai-video-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .ai-video-card { min-width: 0; overflow: hidden; border: 1px solid #e9e1ee; border-radius: 19px; background: #fff; box-shadow: 0 14px 35px -28px #755781; transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease; }
 .ai-video-card:hover { transform: translateY(-4px); border-color: #d3b5e3; box-shadow: 0 22px 42px -28px #6f458785; }
-.ai-video-frame { overflow: hidden; background: #211923; }
+.ai-video-frame { position: relative; overflow: hidden; background: #211923; }
+.ai-video-badge { position: absolute; top: 10px; left: 10px; z-index: 3; padding: 4px 8px; border-radius: 999px; background: linear-gradient(110deg, #c467e5, #8e61e8); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .08em; box-shadow: 0 6px 14px #2b153866; pointer-events: none; }
 .ai-video-frame video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #211923; }
 .ai-video-frame video:focus-visible { outline: 3px solid #b65ade; outline-offset: -4px; }
 .ai-video-info { padding: 15px 14px 18px; }
@@ -473,7 +481,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid #b65ade; outline-offs
 @media (max-width: 560px) {
   .ai-work-section { padding-block: 52px 65px; }
   .ai-work-copy p:not(.eyebrow) { font-size: 14px; }
-  .ai-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+  .ai-video-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .ai-video-filters::-webkit-scrollbar { display: none; }
+  .ai-video-filter-pill { flex: 0 0 auto; padding: 7px 12px; font-size: 12px; }
+  .ai-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
   .ai-video-info { padding: 12px 11px 15px; }
   .ai-video-info h3 { font-size: 14px; }
   .ai-video-info p { font-size: 11px; }
@@ -525,13 +536,46 @@ a:focus-visible, button:focus-visible { outline: 3px solid #b65ade; outline-offs
 .site-footer p { font-size: 12px; color: #8e8497; }
 .back-to-top { font-size: 12px; }
 
-/* Contact card + one-click copy button */
+/* Contact card + one-click copy button & WeChat QR modal */
+.contact-links { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .contact-card-wrap { position: relative; min-width: 0; }
-.contact-card-wrap .contact-card { padding-right: 92px; }
-.contact-copy-btn { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); z-index: 4; display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px; border: 1px solid #e4d4ee; border-radius: 999px; background: #faf5fd; color: #864fa1; font-size: 11px; font-weight: 650; cursor: pointer; transition: transform .18s ease, background-color .18s ease, border-color .18s ease, color .18s ease; }
+.contact-card-wrap .contact-card { width: 100%; padding: 22px 86px 22px 20px; gap: 14px; }
+.contact-card-wrap .contact-detail strong { font-size: 16.5px; letter-spacing: .1px; }
+.contact-card-wechat { text-align: left; font: inherit; cursor: pointer; }
+.contact-icon.is-wechat { background: #edf8f1; color: #2b9a5b; }
+.contact-copy-btn { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); z-index: 4; display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px; border: 1px solid #e4d4ee; border-radius: 999px; background: #faf5fd; color: #864fa1; font-size: 11px; font-weight: 650; cursor: pointer; transition: transform .18s ease, background-color .18s ease, border-color .18s ease, color .18s ease; }
 .contact-copy-btn:hover { transform: translateY(-50%) scale(1.04); border-color: #c28cdf; background: #f3e6fb; }
+.contact-copy-btn.is-wechat { border-color: #c8e7d5; background: #f1fbf5; color: #2a8350; }
+.contact-copy-btn.is-wechat:hover { border-color: #8fd0ab; background: #e3f6eb; }
 .contact-copy-btn.is-copied { border-color: #8cc5a2; background: #eaf7ef; color: #2f7d4f; }
 .contact-card-wrap .contact-arrow { display: none; }
+
+.wechat-qr-modal { z-index: 210; }
+.wechat-qr-panel { width: min(440px, 100%); padding: 28px 30px 30px; }
+.wechat-qr-header { padding-bottom: 18px; gap: 16px; }
+.wechat-qr-header h2 { font-size: 24px; letter-spacing: -.8px; }
+.wechat-qr-body { display: flex; flex-direction: column; align-items: center; padding-top: 22px; text-align: center; }
+.wechat-qr-frame { width: min(292px, 100%); padding: 12px; border: 1px solid #ece3f1; border-radius: 22px; background: #fff; box-shadow: 0 18px 40px -28px #422c54; }
+.wechat-qr-frame img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.wechat-qr-hint { margin: 16px 0 0; max-width: 300px; color: #7a6d82; font-size: 13px; line-height: 1.75; }
+.wechat-qr-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; margin-top: 20px; }
+.wechat-qr-download, .wechat-qr-dismiss { min-height: 40px; padding: 0 18px; gap: 8px; cursor: pointer; }
+
+@media (max-width: 1080px) {
+  .contact-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-card-wrap.is-wechat-wrap { grid-column: 1 / -1; }
+  .contact-card-wrap .contact-detail strong { font-size: 17px; }
+}
+@media (max-width: 640px) {
+  .contact-links { grid-template-columns: 1fr; gap: 13px; }
+  .contact-card-wrap.is-wechat-wrap { grid-column: auto; }
+  .wechat-qr-panel { padding: 24px 22px 26px; border-radius: 26px 26px 0 0; }
+  .wechat-qr-frame { width: min(260px, 100%); }
+}
+@media print {
+  .wechat-qr-modal, .contact-card-wrap.is-wechat-wrap { display: none !important; }
+  .contact-links { grid-template-columns: 1fr 1fr !important; }
+}
 
 /* Project gallery zoom button & Lightbox */
 .project-gallery-zoom-btn { position: relative; display: block; width: 100%; height: 390px; padding: 0; overflow: hidden; border: 1px solid #ebe4ee; border-radius: 19px; background: #f0ebf3; cursor: zoom-in; text-align: left; }
@@ -567,7 +611,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #b65ade; outline-offs
   .project-gallery-zoom-btn { height: 370px; }
   .discipline-track { gap: 20px; padding-right: 20px; }
   .discipline-track span { font-size: 9px; letter-spacing: 1.4px; }
-  .contact-card-wrap .contact-card { padding: 18px 80px 18px 16px; gap: 12px; }
+  .contact-card-wrap .contact-card { padding: 18px 94px 18px 16px; gap: 12px; }
   .contact-card-wrap .contact-detail strong { font-size: 15px; }
   .contact-copy-btn { right: 12px; }
 }
