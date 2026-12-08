@@ -15,10 +15,10 @@ type MetricItem = {
 const metrics: MetricItem[] = [
   {
     id: 'projects',
-    target: 8,
+    target: 14,
     suffix: '+',
     label: '真实落地项目',
-    detail: '小程序 · 桌面工具 · 商业视觉',
+    detail: '5 网页 · 3 小程序 · 3 套 Skills · 工具',
   },
   {
     id: 'videos',

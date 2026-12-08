@@ -2,7 +2,7 @@
 
 /* oxlint-disable next/no-img-element */
 /* oxlint-disable jsx-a11y/media-has-caption -- Both source videos include burned-in Chinese subtitles. */
-import { ArrowLeft, ArrowUpRight, Check, ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Check, ChevronLeft, ChevronRight, Globe, X, ZoomIn } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, WheelEvent as ReactWheelEvent } from 'react';
 
@@ -42,6 +42,7 @@ type Project = {
   description: string;
   responsibility: string;
   tags: string[];
+  liveUrl?: string;
   featured?: boolean;
   detail?: ProjectDetail;
 };
@@ -54,7 +55,7 @@ type ProjectCollection = {
   title: string;
   category: string;
   stage: string;
-  theme: 'product' | 'video' | 'visual' | 'automation';
+  theme: 'web' | 'product' | 'video' | 'visual' | 'automation';
   description: string;
   responsibility: string;
   tags: string[];
@@ -67,6 +68,169 @@ type ShowcaseItem = Project | ProjectCollection;
 const projects: Project[] = [
   {
     number: '01',
+    title: '山海之间｜中国旅行灵感网页',
+    category: '互动网页',
+    stage: '已上线 · 可体验',
+    liveUrl: 'https://gdriigre.github.io/shanhai-travel/',
+    image: '/projects/web/shanhai-hero.jpg',
+    imageAlt: '山海之间旅行灵感网页首屏，展示桂林漓江风光、照片填充英文大标题与目的地切换卡片',
+    imageClass: 'project-image-web',
+    description: '沉浸式中国旅行灵感网页，包含 10 处风光原位展开动效、照片填充大标题与 34 省区手绘交互地图。',
+    responsibility: '视觉策划、交互动效、地图边界校准与全站上线部署',
+    tags: ['HTML / CSS / JS', 'SVG 交互地图', '在线体验'],
+    detail: {
+      intro: '从「把中国山海做成一本可交互的旅行手记」出发，用原位卡片放大铺满背景、照片填充标题和手绘全国地图打造兼具审美与探索感的个人旅行网站。',
+      goal: '在无重型框架的前提下，用原生前端与 AI 协同实现丝滑的风景切换动效、34 省区精准点击交互，并完成桌面与手机双端线上发布。',
+      features: [
+        '10 处风光卡片点击原位放大展开为全屏背景',
+        '照片填充英文大标题与细腻入场排印动效',
+        '34 省区全国手绘卡通地图 + 透明 SVG 边界精准校准',
+        '支持省份检索、缩放拖拽、心情与季节灵感切换',
+      ],
+      process: [
+        '确立深绿与暖金杂志感视觉基调与首屏圆角画框构图',
+        '通过 AI 协同开发原位背景扩屏转场与照片文字遮罩',
+        '逐区校准全国手绘地图与京津冀 SVG 点击边界并上线 GitHub Pages',
+      ],
+      galleryClassName: 'is-landscape',
+      gallery: [
+        { src: '/projects/web/shanhai-hero.jpg', alt: '山海之间首屏桂林漓江画面与 10 地切换卡片', caption: '首屏视觉 · 照片填充标题与 10 处风光卡片联动' },
+        { src: '/projects/web/shanhai-map.jpg', alt: '山海之间全国手绘卡通旅行地图与省份检索', caption: '核心交互 · 34 省区手绘地图与精准边界点击' },
+      ],
+    },
+  },
+  {
+    number: '02',
+    title: 'VDIOSR｜宠物营养产品官网',
+    category: '商业官网',
+    stage: '已上线 · 可体验',
+    liveUrl: 'https://gdriigre.github.io/vdiosr-pet-nutrition/',
+    image: '/projects/web/vdiosr-hero.jpg',
+    imageAlt: 'VDIOSR 宠物营养品牌官网首屏，展示视频背景与清晰产品定位',
+    imageClass: 'project-image-web',
+    description: '面向真实宠物健康业务的商业展示官网，涵盖视频背景首屏、三大营养产品矩阵、场景引导与一键联系。',
+    responsibility: '官网信息架构、品牌视觉设计、AI 协同开发与正式上线',
+    tags: ['React / Vite', '商业品牌官网', '在线体验'],
+    detail: {
+      intro: '围绕宠物健康电商业务打造的独立品牌官网，用克制的深浅对比、全屏视频首屏与清晰产品分类，把不同生命阶段的营养方案直观呈现给访客。',
+      goal: '帮助客户快速区分植物营养、神经营养与关节养护三大产品方向，缩短了解产品到咨询沟通的路径。',
+      features: [
+        '全屏背景视频首屏，支持暂停与静音自由控制',
+        '三大营养方向产品矩阵与瓶身三视图清晰展示',
+        '按宠物日常状态与营养场景结构化引导浏览',
+        '品牌理念展示与电话/邮箱一键复制咨询入口',
+      ],
+      process: [
+        '梳理宠物健康产品卖点、三视图素材与合规表达边界',
+        '结合 GPT / Claude 与 React + Vite 构建响应式品牌官网',
+        '完成电脑与手机端适配测试并发布至 GitHub Pages 正式站',
+      ],
+      galleryClassName: 'is-landscape',
+      gallery: [
+        { src: '/projects/web/vdiosr-hero.jpg', alt: 'VDIOSR 宠物营养官网全屏视频首屏', caption: '品牌首屏 · 视频背景与核心价值主张' },
+        { src: '/projects/web/vdiosr-products.jpg', alt: 'VDIOSR 三大宠物营养产品方向展示区', caption: '产品矩阵 · 三大营养方向与三视图展示' },
+      ],
+    },
+  },
+  {
+    number: '03',
+    title: '这一段路｜3D 空间回忆照片墙',
+    category: '创意空间网页',
+    stage: '已上线 · 可体验',
+    liveUrl: 'https://gdriigre.github.io/university-memories-2023-2024/',
+    image: '/projects/web/memories-space.jpg',
+    imageAlt: '这一段路大学回忆 3D 空间照片墙全景，暖阳窗影背景中错落漂浮 143 张真实照片',
+    imageClass: 'project-image-web',
+    description: '将 143 张真实照片排布在可穿梭的 3D 空间画布中，支持 20 倍深度缩放、漂浮/球幕双模式、自动巡览与年份检索。',
+    responsibility: '空间交互构思、素材批处理管线、前端实现与上线发布',
+    tags: ['3D 空间交互', '143 张照片', '在线体验'],
+    detail: {
+      intro: '打破传统平面相册的网格限制，把 2023—2024 年 143 张珍贵照片与手绘置于暖光窗影的 3D 纵深空间里，让回忆可以像漫步一样放大穿梭。',
+      goal: '兼顾大量图片加载流畅度与高倍深度缩放清晰度，提供自由拖拽、单图镜头聚焦、年份筛选与随机回忆等沉浸式体验。',
+      features: [
+        '143 张照片缩略图/高清图分层加载，拖动流畅不卡顿',
+        '支持 20 倍以上深度缩放穿梭，点击单图镜头平滑靠近',
+        '提供「漂浮 / 球幕」双空间形态与一键自动巡览',
+        '支持 2023 / 2024 年份筛选、日期搜索、随机回忆与故事备份',
+      ],
+      process: [
+        '编写 PowerShell + FFmpeg 批处理脚本自动生成分层 WebP 缩略图与索引',
+        '结合 AI 协同实现 3D 景深排版、缩放坐标映射与平滑镜头动画',
+        '完成双端手势缩放与交互验收并上线公网预览版',
+      ],
+      galleryClassName: 'is-landscape',
+      gallery: [
+        { src: '/projects/web/memories-space.jpg', alt: '这一段路 3D 空间照片墙暖光全景视图', caption: '全景空间 · 143 张回忆在暖光窗影中错落排布' },
+        { src: '/projects/web/memories-zoom.jpg', alt: '这一段路照片墙深度缩放与单图聚焦状态', caption: '深度穿梭 · 缩放探索与年份筛选交互' },
+      ],
+    },
+  },
+  {
+    number: '04',
+    title: 'LIN｜电商平面设计作品集网页',
+    category: '作品集网页',
+    stage: '设计成品',
+    image: '/projects/web/lin-hero.jpg',
+    imageAlt: 'LIN 电商平面设计作品集首屏，深藏青与暖米金杂志感排版',
+    imageClass: 'project-image-web',
+    description: '深藏青与暖米金杂志感单页作品集网页，围绕家电电商视觉打造克制的高级排印、分类筛选与作品陈列。',
+    responsibility: '杂志感视觉系统、单文件前端实现与响应式打磨',
+    tags: ['杂志感排印', '作品集设计', '单页网页'],
+    detail: {
+      intro: '以现代杂志编辑美学为核心，采用深藏青、暖米白与古铜金建立沉稳质感，为电商平面设计师打造差异化的个人作品集网页。',
+      goal: '在极轻量单文件架构下呈现高级衬线排版、清晰的数据背书与多品类家电作品筛选体验。',
+      features: [
+        '深藏青 + 暖米金高级杂志感视觉与衬线英文排印',
+        '完整关于我、17 项技能标签与 4 项核心数据展示',
+        '8 组电商视觉作品支持 4 个品类标签实时筛选',
+        '单文件零外部框架依赖，打开即现、加载极快',
+      ],
+      process: [
+        '提炼深藏青与暖金设计令牌（Design Tokens）与网格节奏',
+        '结合 AI 协同编写单文件语义化 HTML/CSS/JS 与筛选交互',
+        '逐屏校验排版留白、色彩对比度与展示细节',
+      ],
+      galleryClassName: 'is-landscape',
+      gallery: [
+        { src: '/projects/web/lin-hero.jpg', alt: 'LIN 作品集深藏青杂志感首屏', caption: '杂志首屏 · 深藏青与暖金排印风格' },
+        { src: '/projects/web/lin-works.jpg', alt: 'LIN 作品集家电视觉分类筛选展示区', caption: '作品陈列 · 多品类电商视觉筛选浏览' },
+      ],
+    },
+  },
+  {
+    number: '05',
+    title: '创业项目库｜商业方向展示站',
+    category: '内容展示站',
+    stage: '原型完成',
+    image: '/projects/web/startup-hero.jpg',
+    imageAlt: '创业项目库首屏，深蓝网格背景搭配白色与琥珀金大标题',
+    imageClass: 'project-image-web',
+    description: '高对比工程网格风创业项目展示站，系统整理数字产品、视觉 IP 与乡村老房改造三大商业方向及落地方案。',
+    responsibility: '内容策划、高对比视觉排版与 Next.js 页面实现',
+    tags: ['Next.js / React', '高对比网格', '商业展示'],
+    detail: {
+      intro: '围绕「先把想法做成能被看见的生意」搭建的个人创业项目库，用强对比网格视觉把三个可持续变现的创作方向梳理成清晰案例。',
+      goal: '把零散的想法沉淀为结构化服务说明、案例对比与商业合作入口，方便对外展示与持续扩充。',
+      features: [
+        '深蓝精密网格首屏 + 琥珀金高对比视觉标题',
+        '三大创业方向（小程序网页 / 图文 IP / 老房改造获客）结构化卡片',
+        '内置项目故事、变现路径与老房改造前后对比图文模块',
+        '基于 React / Next.js 构建，支持后续快速扩展新项目入库',
+      ],
+      process: [
+        '梳理三个创业方向的服务范围、目标客群与转化路径',
+        '确立杂志编号（ISSUE 001）+ 高对比工程网格视觉规范',
+        '使用 AI 协同完成 React 组件编写、图文编排与双端预览',
+      ],
+      galleryClassName: 'is-landscape',
+      gallery: [
+        { src: '/projects/web/startup-hero.jpg', alt: '创业项目库高对比深蓝网格首屏', caption: '首屏视觉 · 高对比网格与 ISSUE 编号排版' },
+        { src: '/projects/web/startup-projects.jpg', alt: '创业项目库三大方向与首批项目文案展示', caption: '内容结构 · 三大方向卡片与改造案例对比' },
+      ],
+    },
+  },
+  {
+    number: '06',
     title: '小达朝饭 · 家庭点菜小程序',
     category: '微信小程序',
     stage: '已上线',
@@ -90,7 +254,7 @@ const projects: Project[] = [
     },
   },
   {
-    number: '02',
+    number: '07',
     title: 'Manio · 美甲选款小程序',
     category: '交互产品',
     stage: '原型完成',
@@ -113,7 +277,7 @@ const projects: Project[] = [
     },
   },
   {
-    number: '03',
+    number: '08',
     title: '机车图鉴 · 智能选车',
     category: '内容型产品',
     stage: '持续迭代',
@@ -137,7 +301,41 @@ const projects: Project[] = [
     },
   },
   {
-    number: '05',
+    number: '09',
+    title: '自研 AI Agent Skills 实战库 · 3 套复用技能',
+    category: 'AI Agent Skills',
+    stage: '投入复用',
+    image: '/projects/skills/ai-skills-architecture.svg',
+    imageAlt: '自研 AI Agent Skills 实战库架构图，展示诗意撕纸照片、猫狗视频 AI 再创作与视频退审精准改词 3 套技能',
+    imageClass: 'project-image-skills',
+    description: '将图像风格化、即梦猫狗视频再创作与短视频退审等字数改词沉淀为 3 套标准 AI Agent Skills，含母版、合规词库与 Python 字数校验脚本。',
+    responsibility: '工作流抽象、SKILL.md 规范编写、参考库沉淀与 Python 校验脚本实现',
+    tags: ['Agent Skills', '即梦工作流', 'Python 校验'],
+    detail: {
+      intro: '把高频业务经验与审美规范封装成标准可复用的 AI Agent Skills（SKILL.md + references/ + scripts/ + assets/），跨 GPT、Claude、Codex 等客户端即拿即用，稳定输出高质量结果。',
+      goal: '解决“每次换对话都要重讲规则、AI 容易算错配音字数、生图风格漂移”等痛点，用工程化技能包沉淀可复制的 AI 生产力。',
+      featuresLabel: '3 套自研技能',
+      features: [
+        '诗意撕纸照片（artifact-template-poetic-torn-photo）：真实摄影 + 手撕纸 + 炭黑版画，内置竖/斜/横 3 张 PNG 母版与多人群像保真流程',
+        '猫狗参考视频再创作（pet-reference-video-remake）：专配即梦 9:16 分镜模板、三档工具降级路径与宠物带货合规红线',
+        '视频退审精准改词（video-ad-rejection-fix）：对照退审截图定位违规句，配套平台合规范式库与 Python 精确字数校验脚本（count_chars.py）',
+        '全套配中文目录备注与跨端迁移规范，私有仓库持续维护迭代',
+      ],
+      process: [
+        '从真实电商视觉、即梦视频创作与抖音退审整改业务中提炼高频痛点',
+        '按标准 Agent Skill 结构拆分为 SKILL.md 流程指令、参考词库、模板素材与 Python 校验脚本',
+        '通过多轮真实照片与退审视频实战测试，持续迭代防翻车规则并归档复用',
+      ],
+      galleryClassName: 'is-landscape',
+      gallery: [
+        { src: '/projects/skills/ai-skills-architecture.svg', alt: '自研 AI Agent Skills 实战库 3 套技能与标准工程结构总览', caption: '技能架构 · 3 套自研 AI Agent Skills 与标准工程结构' },
+        { src: '/projects/skills/poetic-torn-wind.jpg', alt: '诗意撕纸照片 Skill 实拍成品：风中的经幡，保留真实白塔经幡并融合手撕纸与炭黑版画', caption: 'Skill 01 实拍 · 《风中的经幡》风景手撕纸艺术化' },
+        { src: '/projects/skills/poetic-torn-memory.jpg', alt: '诗意撕纸照片 Skill 实拍成品：金光里的纪念，多人群像严格保真并融合暖米白手撕纸', caption: 'Skill 01 实拍 · 《金光里的纪念》多人群像保真示例' },
+      ],
+    },
+  },
+  {
+    number: '11',
     title: '宠物产品内容自动化',
     category: 'AIGC 视觉',
     stage: '流程实践',
@@ -162,7 +360,7 @@ const projects: Project[] = [
     },
   },
   {
-    number: '06',
+    number: '12',
     title: 'Rosewood Satin · 口红视觉系列',
     category: 'AIGC 商业视觉',
     stage: '系列完成',
@@ -187,7 +385,7 @@ const projects: Project[] = [
     },
   },
   {
-    number: '04',
+    number: '10',
     title: '短视频多账号工作台',
     category: '桌面自动化',
     stage: '投入使用',
@@ -208,7 +406,7 @@ const projects: Project[] = [
     },
   },
   {
-    number: '08',
+    number: '14',
     title: '宠物健康产品短视频系列',
     category: '短视频剪辑',
     stage: '成片展示',
@@ -243,7 +441,7 @@ const projects: Project[] = [
     },
   },
   {
-    number: '07',
+    number: '13',
     title: '乡村别墅焕新 · 空间改造',
     category: '空间设计 / AIGC',
     stage: '概念方案',
@@ -278,10 +476,40 @@ const projects: Project[] = [
   },
 ];
 
-const miniPrograms = projects.slice(0, 3);
-const videoProjects = [projects[6]];
-const visualProjects = [projects[4], projects[7]];
-const automationProjects = [projects[5], projects[3]];
+const webProjects = projects.slice(0, 5);
+const miniPrograms = projects.slice(5, 8);
+const videoProjects = [projects[12]];
+const visualProjects = [projects[10], projects[13]];
+const automationProjects = [projects[8], projects[11], projects[9]];
+
+const webCollection: ProjectCollection = {
+  title: '网页制作 · 在线体验',
+  category: '作品分类',
+  stage: `${webProjects.length} 个项目`,
+  theme: 'web',
+  description: '涵盖互动旅行地图、宠物品牌官网、3D 空间回忆照片墙与作品集网页，其中 3 个已正式上线可直接在线体验。',
+  responsibility: '视觉设计、交互动效、AI 协同开发与 GitHub Pages 上线',
+  tags: ['网页制作', '在线体验', 'AI Coding'],
+  previewImages: [
+    {
+      image: webProjects[0].image,
+      imageAlt: webProjects[0].imageAlt,
+      imageClass: webProjects[0].imageClass,
+      windowTitle: 'gdriigre.github.io/shanhai-travel',
+    },
+    {
+      image: webProjects[2].image,
+      imageAlt: webProjects[2].imageAlt,
+      imageClass: webProjects[2].imageClass,
+    },
+    {
+      image: webProjects[1].image,
+      imageAlt: webProjects[1].imageAlt,
+      imageClass: webProjects[1].imageClass,
+    },
+  ],
+  items: webProjects,
+};
 
 const miniProgramCollection: ProjectCollection = {
   title: '小程序 · 产品体验',
@@ -320,23 +548,35 @@ const visualCollection: ProjectCollection = {
 };
 
 const automationCollection: ProjectCollection = {
-  title: '智能体与工具 · 自动化实践',
+  title: 'AI Skills 与效率工具 · 自动化实践',
   category: '作品分类',
   stage: `${automationProjects.length} 个项目`,
   theme: 'automation',
-  description: '把内容生产和多账号运营中的重复工作整理成可持续执行的流程与桌面工具。',
-  responsibility: '需求梳理、流程设计、AI 协同开发与落地使用',
-  tags: ['内容自动化', '桌面工具', '工作流设计'],
-  previewImages: automationProjects.map(({ image, imageAlt, imageClass }, idx) => ({
-    image,
-    imageAlt,
-    imageClass,
-    windowTitle: idx === 0 ? '短视频综合工作台 · Windows' : undefined,
-  })),
+  description: '沉淀 3 套可跨端复用的 AI Agent Skills，并将内容生产与多账号运营中的重复工作做成自动化流程与桌面工具。',
+  responsibility: 'Agent Skill 架构封装、流程设计、AI 协同开发与落地使用',
+  tags: ['AI Agent Skills', '自动化工作流', '桌面工具'],
+  previewImages: [
+    {
+      image: automationProjects[1].image,
+      imageAlt: automationProjects[1].imageAlt,
+      imageClass: automationProjects[1].imageClass,
+      windowTitle: '短视频综合工作台 · Windows',
+    },
+    {
+      image: automationProjects[0].image,
+      imageAlt: automationProjects[0].imageAlt,
+      imageClass: automationProjects[0].imageClass,
+    },
+    {
+      image: '/projects/skills/poetic-torn-wind.jpg',
+      imageAlt: '诗意撕纸照片 Skill 实拍成品：风中的经幡',
+      imageClass: 'project-image-skills-sample',
+    },
+  ],
   items: automationProjects,
 };
 
-const showcaseItems: ShowcaseItem[] = [miniProgramCollection, automationCollection, visualCollection, videoCollection];
+const showcaseItems: ShowcaseItem[] = [webCollection, miniProgramCollection, automationCollection, visualCollection, videoCollection];
 
 function isProjectCollection(item: ShowcaseItem): item is ProjectCollection {
   return 'items' in item;
@@ -504,7 +744,7 @@ export function ProjectShowcase() {
             <p className="eyebrow">02 — SELECTED WORK</p>
             <h2 id="projects-title">把想法，做成能用的东西<span>。</span></h2>
           </div>
-          <p>8 个真实作品按 4 个方向整理。可以直接点击下方标签直达对应分类，或向下滑动逐个翻阅完整创作过程。</p>
+          <p>14 个真实作品按 5 个方向整理（含 3 个可直接在线体验的正式网页与 3 套自研 AI Agent Skills）。可点击下方标签直达对应分类，或向下滑动逐个翻阅完整创作过程。</p>
         </div>
         <nav className="project-quick-bar" aria-label="快速切换作品分类">
           {showcaseItems.map((item, index) => (
@@ -614,7 +854,10 @@ export function ProjectShowcase() {
                     <img className={project.imageClass} src={project.image} alt={project.imageAlt} loading="lazy" width="720" height="900" />
                   </span>
                   <span className="project-category-copy">
-                    <span className="project-category-meta"><b>{project.number}</b><small>{project.stage}</small></span>
+                    <span className="project-category-meta">
+                      <b>{project.number}</b>
+                      <small className={project.liveUrl ? 'is-live-stage' : undefined}>{project.stage}</small>
+                    </span>
                     <strong>{project.title}</strong>
                     <span>{project.description}</span>
                   </span>
@@ -645,7 +888,22 @@ export function ProjectShowcase() {
 
             <div className="project-detail-intro">
               <p>{selectedProject.detail.intro}</p>
-              <span>{selectedProject.stage}</span>
+              <div className="project-detail-intro-actions">
+                {selectedProject.liveUrl && (
+                  <a
+                    className="project-live-link"
+                    href={selectedProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`在新窗口在线体验${selectedProject.title}`}
+                  >
+                    <Globe size={15} />
+                    <span>在线体验</span>
+                    <ArrowUpRight size={15} />
+                  </a>
+                )}
+                <span className="project-stage-pill">{selectedProject.stage}</span>
+              </div>
             </div>
 
             {selectedProject.detail.gallery.length > 0 && (

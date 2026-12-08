@@ -2,7 +2,7 @@
 
 import { ArrowUpRight, Bot, CodeXml, Film, Image as ImageIcon } from 'lucide-react';
 
-type CollectionKey = 'automation' | 'product' | 'visual' | 'video';
+type CollectionKey = 'web' | 'automation' | 'product' | 'visual' | 'video';
 
 export function CreativeMosaic() {
   const openCollection = (theme: CollectionKey) => {
@@ -26,13 +26,13 @@ export function CreativeMosaic() {
           type="button"
           className="creative-card agent-card"
           onClick={() => openCollection('automation')}
-          aria-label="查看智能体与自动化作品"
+          aria-label="查看自研 AI Agent Skills 与自动化工具作品"
         >
-          <div className="card-topline"><span>01 / AGENTS</span><Bot size={20} /></div>
+          <div className="card-topline"><span>01 / AGENTS &amp; SKILLS</span><Bot size={20} /></div>
           <div className="card-bottom">
-            <h3>AI Agents<span className="card-dot">.</span></h3>
+            <h3>AI Agents<br />&amp; Skills<span className="card-dot">.</span></h3>
             <div className="card-footer-row">
-              <p>智能体与自动化</p>
+              <p>自研 Skills 与自动化</p>
               <span className="card-jump" aria-hidden="true"><b>查看作品</b><ArrowUpRight size={13} /></span>
             </div>
           </div>
@@ -41,15 +41,15 @@ export function CreativeMosaic() {
         <button
           type="button"
           className="creative-card content-card"
-          onClick={() => openCollection('product')}
-          aria-label="查看小程序与网页作品"
+          onClick={() => openCollection('web')}
+          aria-label="查看网页制作与在线体验作品"
         >
-          <div className="card-topline"><span>02 / PRODUCT</span><CodeXml size={20} /></div>
+          <div className="card-topline"><span>02 / WEB &amp; APP</span><CodeXml size={20} /></div>
           <div className="card-bottom">
-            <h3>Mini App<br />&amp; Web</h3>
+            <h3>Web &amp;<br />Mini App</h3>
             <div className="card-footer-row">
-              <p>小程序与网页</p>
-              <span className="card-jump" aria-hidden="true"><b>查看作品</b><ArrowUpRight size={13} /></span>
+              <p>网页制作与小程序</p>
+              <span className="card-jump" aria-hidden="true"><b>在线体验</b><ArrowUpRight size={13} /></span>
             </div>
           </div>
         </button>

@@ -13,7 +13,7 @@ import { ImpactMetrics } from './impact-metrics';
 import { CreativeMosaic } from './creative-mosaic';
 
 const interests = ['AI 应用与智能体', '小程序 / 网页制作', 'AIGC 视觉与视频', 'AI 工作流自动化'];
-const aiTools = ['GPT / Claude', 'AI Coding', '微信小程序', '网页制作', '即梦 AI', '剪映', '自动化工作流', 'Coze / Dify'];
+const aiTools = ['GPT / Claude', 'Agent Skills', 'AI Coding', '微信小程序', '网页制作', '即梦 AI', '剪映', '自动化工作流', 'Coze / Dify'];
 const designTools = ['Photoshop', 'AutoCAD', 'SketchUp', '3ds Max', 'Revit'];
 type ExperienceItem = {
   date: string;
@@ -125,7 +125,7 @@ export default function Home() {
             <h3>把想法直接做成可用产品。</h3>
             <p>结合环境艺术设计审美与 GPT、Claude 等前沿 AI 能力，独立推进小程序、网页、多账号桌面工具与内容自动化工作流落地，同时具备成熟的 AIGC 视频与短视频交付经验。</p>
             <div className="interest-tags">{interests.map((interest) => <span key={interest}>{interest}</span>)}</div>
-            <a href="#projects" className="text-link">浏览 8 个落地作品<ArrowRight size={17} /></a>
+            <a href="#projects" className="text-link">浏览 14 个落地作品<ArrowRight size={17} /></a>
           </div>
         </section>
 
@@ -214,7 +214,7 @@ export default function Home() {
           <aside className="skills-card" aria-labelledby="skills-title">
             <div className="skills-card-heading"><Sparkles size={19} /><h3 id="skills-title">AI 应用落地与创作工具链</h3></div>
             <p><strong>AI 协同开发：</strong>熟练使用 GPT、Claude 等国内外大模型进行需求拆解与 AI Coding，推进微信小程序（微信原生 / CloudBase）、网页与 Windows 桌面效率工具落地。</p>
-            <p><strong>AI 工作流与智能体：</strong>具备搭建日产 15 图+4 脚本内容自动化流程及多账号工作台的实战经验，持续深化 Coze / Dify 等智能体编排应用。</p>
+            <p><strong>AI Agent Skills 与自动化：</strong>独立沉淀 3 套可跨端复用的 AI Agent Skills（诗意撕纸风格化、即梦视频再创作工作流、短视频退审 Python 等字数改词），并具备日产 15 图+4 脚本内容流与多账号工作台实战经验。</p>
             <p><strong>AIGC 视觉与视频：</strong>熟练运用即梦 AI 与剪映完成首帧图、视频生成、运镜控制、商业视觉及竖屏成片输出。</p>
             <div className="tool-tags">{aiTools.map((tool) => <span key={tool}>{tool}</span>)}</div>
             <div className="skills-note"><span>设计基础</span><p>环境艺术设计专业，具备构图、光影、色彩与空间表现基础，为网页与小程序 UI 提供审美支撑。</p><div className="tool-tags">{designTools.map((tool) => <span key={tool}>{tool}</span>)}</div></div>
