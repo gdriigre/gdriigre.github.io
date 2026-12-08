@@ -46,6 +46,10 @@ type Project = {
   detail?: ProjectDetail;
 };
 
+type ProjectPreview = Pick<Project, 'image' | 'imageAlt' | 'imageClass'> & {
+  windowTitle?: string;
+};
+
 type ProjectCollection = {
   title: string;
   category: string;
@@ -54,7 +58,7 @@ type ProjectCollection = {
   description: string;
   responsibility: string;
   tags: string[];
-  previewImages: Array<Pick<Project, 'image' | 'imageAlt' | 'imageClass'>>;
+  previewImages: ProjectPreview[];
   items: Project[];
 };
 
@@ -77,6 +81,7 @@ const projects: Project[] = [
       goal: '减少来回问菜和重复确认，让家人能直观看菜、选辣度，并共同维护当天菜单。',
       features: ['18 道湖南家常菜分类浏览', '每份菜可单独选择辣度', '菜品详情与食材说明', '收藏、共享与菜单确认流程'],
       process: ['梳理家庭点菜场景与信息层级', '确定暖色餐饮视觉和卡片交互', '结合 GPT / Claude 与微信云开发完成编码、调试与上线'],
+      galleryClassName: 'is-portrait',
       gallery: [
         { src: '/projects/xiaoda-ordering.webp', alt: '小达朝饭首页与菜品列表', caption: '首页 · 分类浏览与家庭菜单', className: 'detail-image-top' },
         { src: '/projects/details/ordering-detail.webp', alt: '农家小炒肉菜品详情', caption: '菜品详情 · 食材与口味说明' },
@@ -100,6 +105,7 @@ const projects: Project[] = [
       goal: '把灵感查找、收藏、加入清单和预约意向串成一条完整体验路径。',
       features: ['款式搜索与多分类筛选', '收藏和心动清单', '款式详情与价格展示', '门店、时间与美甲师预约流程'],
       process: ['整理选款、服务和个人中心结构', '建立品牌色、角色形象和卡片规范', '制作可操作网页原型并逐项验收'],
+      galleryClassName: 'is-portrait',
       gallery: [
         { src: '/projects/manio-nail.webp', alt: 'Manio 美甲选款首页', caption: '选款首页 · 分类、搜索与推荐', className: 'detail-image-top' },
         { src: '/projects/details/nail-cat-eye.webp', alt: 'Manio 猫眼款式内容图', caption: '内容素材 · 猫眼款式' },
@@ -122,6 +128,7 @@ const projects: Project[] = [
       goal: '让用户从品牌浏览进入车型详情，再通过预算和用途等条件完成智能筛选与对比。',
       features: ['12 个品牌与 160 款车型资料', '车型图片、配色与完整参数', '预算导向的智能选车问答', '车型收藏与横向对比'],
       process: ['建立品牌和车型数据结构', '统一科技感界面与图片规格', '持续补充素材并进行页面验收'],
+      galleryClassName: 'is-portrait',
       gallery: [
         { src: '/projects/moto-catalog.webp', alt: '机车图鉴车型展示页', caption: '车型展示 · 配色与基础参数' },
         { src: '/projects/details/moto-selector.webp', alt: '机车图鉴智能选车预算问题', caption: '智能选车 · 预算问答流程' },
@@ -130,7 +137,7 @@ const projects: Project[] = [
     },
   },
   {
-    number: '04',
+    number: '05',
     title: '宠物产品内容自动化',
     category: 'AIGC 视觉',
     stage: '流程实践',
@@ -146,6 +153,7 @@ const projects: Project[] = [
       featuresLabel: '自动化输出',
       features: ['每天 3 组图片，每组 5 张，共 15 张', '痛点、产品、配方、咨询售后、日常状态五段结构', '同步整理每天 4 条短视频选题与文案任务', '每套保留成品、总览、底图、说明和制作脚本'],
       process: ['从包装正反面实拍核对产品名称、成分、规格和用量', '为不同产品设定可轮换的视觉主题与固定信息结构', '生成底图、后期排版、逐张复核并按日期归档复用'],
+      galleryClassName: 'is-portrait',
       gallery: [
         { src: '/projects/details/product-auto-pain.webp', alt: '宠物神经营养因子片痛点观察宣传图，展示猫咪躲在窗帘后的场景', caption: '痛点观察 · 真实宠物场景与异常提醒' },
         { src: '/projects/details/product-auto-promo.webp', alt: '蒲公英薏苡仁麦冬片产品宣传图，展示产品包装和主要原料信息', caption: '产品主图 · 从包装实拍提取可核对信息' },
@@ -154,7 +162,7 @@ const projects: Project[] = [
     },
   },
   {
-    number: '05',
+    number: '06',
     title: 'Rosewood Satin · 口红视觉系列',
     category: 'AIGC 商业视觉',
     stage: '系列完成',
@@ -170,6 +178,7 @@ const projects: Project[] = [
       featuresLabel: '系列内容',
       features: ['产品主视觉与色号氛围', '缎光质地与膏体微距', '薄涂、叠涂妆效对比', '包装结构与使用步骤'],
       process: ['确定酒红、香槟金与暖米白的视觉方向', '围绕主图、妆效和细节拆分画面内容', '筛选成图并统一文案、构图与展示顺序'],
+      galleryClassName: 'is-portrait',
       gallery: [
         { src: '/projects/details/lipstick-finish.webp', alt: '玫瑰木调口红缎光产品展示', caption: '产品氛围 · 玫瑰木调与缎光质感', className: 'detail-image-top' },
         { src: '/projects/details/lipstick-texture.webp', alt: '口红膏体纹理与色彩质地微距画面', caption: '质地特写 · 膏体纹理与色彩' },
@@ -178,7 +187,7 @@ const projects: Project[] = [
     },
   },
   {
-    number: '06',
+    number: '04',
     title: '短视频多账号工作台',
     category: '桌面自动化',
     stage: '投入使用',
@@ -199,7 +208,7 @@ const projects: Project[] = [
     },
   },
   {
-    number: '07',
+    number: '08',
     title: '宠物健康产品短视频系列',
     category: '短视频剪辑',
     stage: '成片展示',
@@ -234,7 +243,7 @@ const projects: Project[] = [
     },
   },
   {
-    number: '08',
+    number: '07',
     title: '乡村别墅焕新 · 空间改造',
     category: '空间设计 / AIGC',
     stage: '概念方案',
@@ -318,7 +327,12 @@ const automationCollection: ProjectCollection = {
   description: '把内容生产和多账号运营中的重复工作整理成可持续执行的流程与桌面工具。',
   responsibility: '需求梳理、流程设计、AI 协同开发与落地使用',
   tags: ['内容自动化', '桌面工具', '工作流设计'],
-  previewImages: automationProjects.map(({ image, imageAlt, imageClass }) => ({ image, imageAlt, imageClass })),
+  previewImages: automationProjects.map(({ image, imageAlt, imageClass }, idx) => ({
+    image,
+    imageAlt,
+    imageClass,
+    windowTitle: idx === 0 ? '短视频综合工作台 · Windows' : undefined,
+  })),
   items: automationProjects,
 };
 
@@ -360,7 +374,7 @@ export function ProjectShowcase() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -7% 0px' },
+      { threshold: 0.04, rootMargin: '0px 0px 40px 0px' },
     );
 
     cards.forEach((card) => revealObserver.observe(card));
@@ -368,7 +382,11 @@ export function ProjectShowcase() {
     let animationFrame = 0;
     const updateStackDepth = () => {
       animationFrame = 0;
+      const viewportBottom = window.innerHeight + 60;
       cards.forEach((card, index) => {
+        if (!card.classList.contains('is-visible') && card.getBoundingClientRect().top <= viewportBottom) {
+          card.classList.add('is-visible');
+        }
         const nextCard = cards[index + 1];
         if (!nextCard) {
           card.style.setProperty('--project-stack-scale', '1');
@@ -440,6 +458,22 @@ export function ProjectShowcase() {
     return () => window.removeEventListener('keydown', handleKeys);
   }, [activeGallery.length, lightboxIndex, modalOpen, selectedCollection, selectedProject]);
 
+  useEffect(() => {
+    const handleOpenCollection = (event: Event) => {
+      const theme = (event as CustomEvent<ProjectCollection['theme']>).detail;
+      const target = showcaseItems.find(
+        (item): item is ProjectCollection => isProjectCollection(item) && item.theme === theme,
+      );
+      if (target) {
+        setLightboxIndex(null);
+        setSelectedProject(null);
+        setSelectedCollection(target);
+      }
+    };
+    window.addEventListener('open-project-collection', handleOpenCollection);
+    return () => window.removeEventListener('open-project-collection', handleOpenCollection);
+  }, []);
+
   const closeAllProjects = () => {
     setLightboxIndex(null);
     setSelectedProject(null);
@@ -502,7 +536,16 @@ export function ProjectShowcase() {
                 <div className={isProjectCollection(item) ? `project-media project-collection-cover is-count-${item.previewImages.length} project-collection-${item.theme}` : 'project-media'}>
                   {isProjectCollection(item) ? (
                     item.previewImages.map((image, previewIndex) => (
-                      <span className="project-collection-preview" key={image.image}>
+                      <span
+                        className={`project-collection-preview${image.windowTitle ? ' is-desktop-window' : ''}`}
+                        key={image.image}
+                      >
+                        {image.windowTitle && (
+                          <span className="project-window-bar" aria-hidden="true">
+                            <i /><i /><i />
+                            <em>{image.windowTitle}</em>
+                          </span>
+                        )}
                         <img className={image.imageClass} src={image.image} alt={image.imageAlt} loading="lazy" width="700" height="900" />
                         <small>{String(previewIndex + 1).padStart(2, '0')}</small>
                       </span>
@@ -548,7 +591,7 @@ export function ProjectShowcase() {
 
       {selectedCollection && !selectedProject && (
         <dialog className="project-modal project-category-modal" open aria-modal="true" aria-labelledby="project-category-title">
-          <button className="project-modal-backdrop" type="button" onClick={closeAllProjects} aria-label={`关闭${selectedCollection.title}分类`} />
+          <button className="project-modal-backdrop" type="button" tabIndex={-1} onClick={closeAllProjects} aria-label={`关闭${selectedCollection.title}分类`} />
           <article className="project-modal-panel project-category-panel">
             <header className="project-modal-header">
               <div>
@@ -585,7 +628,7 @@ export function ProjectShowcase() {
 
       {selectedProject?.detail && (
         <dialog className="project-modal" open aria-modal="true" aria-labelledby="project-modal-title">
-          <button className="project-modal-backdrop" type="button" onClick={closeAllProjects} aria-label="关闭项目详情" />
+          <button className="project-modal-backdrop" type="button" tabIndex={-1} onClick={closeAllProjects} aria-label="关闭项目详情" />
           <article className="project-modal-panel">
             <header className="project-modal-header">
               <div>

@@ -1,7 +1,7 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, Bot, CodeXml, Film, GraduationCap, Image as ImageIcon, MapPin, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, CodeXml, Film, GraduationCap, Image as ImageIcon, MapPin, Sparkles } from 'lucide-react';
 import { PrintResume } from './print-resume';
 import { GazePortrait } from './gaze-portrait';
-import GooeyNav from './gooey-nav';
+import { SiteHeader } from './site-header';
 import { ProjectShowcase } from './project-showcase';
 import { RotatingTagline } from './rotating-tagline';
 import { StrokeText } from './stroke-text';
@@ -9,17 +9,41 @@ import { EntryIntro } from './entry-intro';
 import { AiVideoGallery } from './ai-video-gallery';
 import { MotionEffects } from './motion-effects';
 import { ContactCards } from './contact-cards';
+import { ImpactMetrics } from './impact-metrics';
+import { CreativeMosaic } from './creative-mosaic';
 
 const interests = ['AI 应用与智能体', '小程序 / 网页制作', 'AIGC 视觉与视频', 'AI 工作流自动化'];
 const aiTools = ['GPT / Claude', 'AI Coding', '微信小程序', '网页制作', '即梦 AI', '剪映', '自动化工作流', 'Coze / Dify'];
 const designTools = ['Photoshop', 'AutoCAD', 'SketchUp', '3ds Max', 'Revit'];
-const experiences = [
+type ExperienceItem = {
+  date: string;
+  company: string;
+  role: string;
+  current?: boolean;
+  description?: string;
+  highlights?: Array<{ label: string; text: string }>;
+};
+
+const experiences: ExperienceItem[] = [
   {
     date: '2025.07 — 至今',
     company: '长沙雨花区宠物电商团队',
     role: 'AI 内容落地与效率工具实践 / 短视频制作',
-    description:
-      '负责宠物健康产品的 AIGC 视觉与短视频内容落地，使用即梦 AI 完成首帧图、视频生成与运镜调整，配合剪映输出竖屏成片；同时结合业务痛点搭建「每日 15 图 + 4 条脚本」内容自动化生产流程，并独立通过 AI 协同开发 Windows 多账号工作台统一管理 8 个平台账号（6 抖音 + 2 视频号），显著降低多账号切换与重复登录成本。',
+    current: true,
+    highlights: [
+      {
+        label: 'AIGC 短视频交付',
+        text: '使用即梦 AI 完成首帧图、视频生成与运镜控制，配合剪映稳定输出宠物健康产品竖屏成片。',
+      },
+      {
+        label: '内容自动化生产流',
+        text: '结合业务痛点搭建「每日 15 图 + 4 条脚本」标准化内容生产流程，覆盖包装核对到排版归档。',
+      },
+      {
+        label: '自研多账号桌面工作台',
+        text: '通过 GPT / Claude 协同开发 Windows 工作台统一管理 8 个平台账号（6 抖音 + 2 视频号），显著降低切号与重复登录成本。',
+      },
+    ],
   },
   {
     date: '此前经历 · 4 个月',
@@ -28,13 +52,13 @@ const experiences = [
     description: '参与住宅空间方案整理与家装设计协助，积累了空间尺度、材质配色与客户需求沟通基础。',
   },
   {
-    date: '4 个月',
+    date: '此前经历 · 4 个月',
     company: '长沙别墅改造公司',
     role: '别墅空间改造设计',
     description: '参与乡村及住宅别墅外观与室内改造方案支持，锻炼了从现状梳理到整体视觉呈现的推进能力。',
   },
   {
-    date: '6 个月',
+    date: '此前经历 · 6 个月',
     company: '长沙灯光设计公司',
     role: '空间灯光设计',
     description: '参与商业与居住空间照明方案配合，建立了对光影层次、氛围营造与画面质感的敏感度。',
@@ -47,11 +71,7 @@ export default function Home() {
       <MotionEffects />
       <EntryIntro />
       <a className="skip-link" href="#main">跳转到主要内容</a>
-      <header className="site-header container">
-        <a href="#home" className="wordmark" aria-label="谢达，返回首页">XD<span>.</span></a>
-        <GooeyNav />
-        <a href="#contact" className="availability" aria-label="正在寻找工作机会，联系谢达"><span className="status-dot" />寻找工作机会<ArrowUpRight size={14} /></a>
-      </header>
+      <SiteHeader />
 
       <main id="main">
         <section className="hero container" aria-labelledby="hero-title">
@@ -60,9 +80,9 @@ export default function Home() {
             <p className="hello">Hello, I’m</p>
             <h1 id="hero-title" aria-label="谢达，XIE DA。">谢达<StrokeText className="latin-name" text="XIE DA." strokeColor="#a957ce" fillColor="#292b32" accentColor="#b95dde" accentLast strokeWidth={1.35} interactive /></h1>
             <RotatingTagline />
-            <p className="hero-description is-stroke-description" aria-label="AI 协同开发小程序、网页与桌面工具，同时具备成熟 AIGC 视频落地经验。求职方向：AI 应用与智能体、小程序与网页制作、AIGC 创作。">
-              <StrokeText className="hero-description-line" text="用 GPT / Claude 落地小程序、网页与自动化工具。" strokeColor="#a776bb" fillColor="#74717e" strokeWidth={0.65} drawDuration={0.85} stagger={0.025} delay={0.15} />
-              <StrokeText className="hero-description-line" text="求职方向：AI 应用与智能体 · 小程序网页 · AIGC 视频" strokeColor="#a776bb" fillColor="#74717e" strokeWidth={0.65} drawDuration={0.85} stagger={0.025} delay={0.32} />
+            <p className="hero-description hero-description-crisp">
+              <span>用 <strong>GPT / Claude</strong> 独立落地小程序、网页与桌面自动化工具。</span>
+              <span>求职方向：<strong>AI 应用与智能体</strong> · <strong>小程序网页</strong> · <strong>AIGC 视频</strong></span>
             </p>
             <div className="hero-actions">
               <a className="action primary-action" href="#contact">联系我<ArrowUpRight size={18} /></a>
@@ -95,28 +115,10 @@ export default function Home() {
           </div>
         </div>
 
+        <ImpactMetrics />
+
         <section className="creative-section container" id="creative" aria-labelledby="creative-title">
-          <div className="creative-mosaic">
-            <div className="mosaic-glow" aria-hidden="true" />
-            <div className="mosaic-inner focus-mosaic">
-              <article className="creative-card agent-card">
-                <div className="card-topline"><span>01 / AGENTS</span><Bot size={20} /></div>
-                <div><h3>AI Agents<span className="card-dot">.</span></h3><p>智能体与自动化</p></div>
-              </article>
-              <article className="creative-card content-card">
-                <div className="card-topline"><span>02 / PRODUCT</span><CodeXml size={20} /></div>
-                <div><h3>Mini App<br />&amp; Web</h3><p>小程序与网页</p></div>
-              </article>
-              <article className="creative-card visual-card">
-                <div className="card-topline"><span>03 / VISUAL</span><ImageIcon size={20} /></div>
-                <div><h3>AI Visual</h3><p>商业视觉与空间</p></div>
-              </article>
-              <article className="creative-card video-card">
-                <div className="card-topline"><span>04 / VIDEO</span><Film size={20} /></div>
-                <div><h3>AIGC<br />Video</h3><p>AI 视频与剪辑</p></div>
-              </article>
-            </div>
-          </div>
+          <CreativeMosaic />
           <div className="creative-copy">
             <p className="eyebrow">01 — CREATIVE FOCUS</p>
             <h2 id="creative-title">What I Do<span>.</span></h2>
@@ -131,10 +133,26 @@ export default function Home() {
 
         <section className="ai-work-section container" id="ai-work" aria-labelledby="ai-work-title">
           <div className="ai-work-copy">
-            <p className="eyebrow">03 — AI VIDEO SHOWCASE</p>
-            <h2 id="ai-work-title">AI 视频作品展<span>。</span></h2>
-            <p>用即梦 AI 探索多元商业内容表达，覆盖国风 3D 连续动画、绿茵场创意大片、写实有声对话与产品视觉特效，完整呈现从首帧控制、角色一致性到成片节奏的实战能力。</p>
-            <div className="tool-tags"><span>即梦 AI</span><span>国风 3D 动画</span><span>体育创意大片</span><span>写实有声对话</span><span>首帧一致性</span><span>视觉特效</span></div>
+            <div className="ai-work-copy-main">
+              <p className="eyebrow">03 — AI VIDEO SHOWCASE</p>
+              <h2 id="ai-work-title">AI 视频作品展<span>。</span></h2>
+              <p>用即梦 AI 探索多元商业内容表达，覆盖国风 3D 连续动画、绿茵场创意大片、写实有声对话与产品视觉特效，完整呈现从首帧控制、角色一致性到成片节奏的交付能力。</p>
+              <div className="tool-tags"><span>即梦 AI</span><span>国风 3D 动画</span><span>体育创意大片</span><span>写实有声对话</span><span>首帧一致性</span><span>视觉特效</span></div>
+            </div>
+            <div className="ai-work-stats" aria-label="AI 视频作品展亮点">
+              <div className="ai-stat-pill">
+                <strong>11 条</strong>
+                <span>即梦 AI 精选成片</span>
+              </div>
+              <div className="ai-stat-pill">
+                <strong>4 大风格</strong>
+                <span>国风 3D · 体育 · 对话 · 特效</span>
+              </div>
+              <div className="ai-stat-pill">
+                <strong>影院级播放</strong>
+                <span>点击卡片大屏有声预览</span>
+              </div>
+            </div>
           </div>
           <AiVideoGallery />
         </section>
@@ -171,10 +189,24 @@ export default function Home() {
             <h2 id="experience-title">经历，塑造做事的方式<span>。</span></h2>
             <ol className="experience-list">
               {experiences.map((experience) => (
-                <li key={experience.company}>
-                  <p className="experience-date">{experience.date}</p>
+                <li key={experience.company} className={experience.current ? 'is-current-role' : undefined}>
+                  <p className="experience-date">
+                    {experience.current && <span className="experience-live-dot" aria-hidden="true" />}
+                    {experience.date}
+                  </p>
                   <h3>{experience.company}<span>{experience.role}</span></h3>
-                  <p className="experience-description">{experience.description}</p>
+                  {experience.highlights ? (
+                    <ul className="experience-highlights">
+                      {experience.highlights.map((item) => (
+                        <li key={item.label}>
+                          <strong>{item.label}：</strong>
+                          <span>{item.text}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="experience-description">{experience.description}</p>
+                  )}
                 </li>
               ))}
             </ol>

@@ -30,7 +30,7 @@
   min-width: 8em;
   height: 1.42em;
   overflow: hidden;
-  color: #a447cc;
+  color: #8c3bb8;
   vertical-align: bottom;
 }
 
@@ -41,7 +41,7 @@
   width: max-content;
   opacity: 1;
   transform: translateY(0);
-  color: #9a50c7;
+  color: #8c3bb8;
 }
 
 .rotating-tagline-character {
@@ -50,7 +50,6 @@
   transform: translateY(0) rotate(0);
   color: inherit;
   -webkit-text-fill-color: currentColor;
-  will-change: transform, opacity;
 }
 
 .rotating-tagline-phrase.is-entering {

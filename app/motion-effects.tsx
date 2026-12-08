@@ -26,7 +26,7 @@ export function MotionEffects() {
     // Scroll-triggered staggered reveal for sections and cards
     const revealTargets = Array.from(
       document.querySelectorAll<HTMLElement>(
-        '.creative-card, .creative-copy, .ai-work-copy, .ai-video-card, .about-heading, .resume-card, .experience-column, .experience-list li, .skills-card, .contact-heading, .contact-card, .resume-file-card',
+        '.impact-card, .creative-card, .creative-copy, .ai-work-copy, .ai-video-card, .about-heading, .resume-card, .experience-column, .experience-list li, .skills-card, .contact-heading, .contact-card, .resume-file-card',
       ),
     );
 
@@ -58,7 +58,7 @@ export function MotionEffects() {
     if (!reducedMotion && finePointer) {
       const tiltCards = Array.from(
         document.querySelectorAll<HTMLElement>(
-          '.creative-card, .resume-card, .skills-card, .contact-card, .resume-file-card, .ai-video-card',
+          '.impact-card, .creative-card, .resume-card, .skills-card, .contact-card, .resume-file-card, .ai-video-card',
         ),
       );
 

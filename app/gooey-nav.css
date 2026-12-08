@@ -23,7 +23,7 @@
 .gooey-nav-container.main-nav li.active a:hover { color: white; background: transparent; }
 .gooey-nav-container.main-nav a:focus-visible { outline: 2px solid #71319b; outline-offset: 4px; }
 .gooey-nav-filter-defs { position: absolute; width: 0; height: 0; pointer-events: none; }
-.gooey-effect { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1; overflow: visible; }
+.gooey-effect { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1; overflow: visible; transition: left .32s cubic-bezier(.22, 1, .36, 1), top .32s cubic-bezier(.22, 1, .36, 1), width .32s cubic-bezier(.22, 1, .36, 1), height .32s cubic-bezier(.22, 1, .36, 1), opacity .2s ease; }
 .gooey-pill { position: absolute; inset: 0; border-radius: 100vw; background: var(--goo-color-1); box-shadow: 0 10px 24px #af53d438; transform: scale(.25); opacity: 0; animation: gooey-pill-in 300ms var(--goo-linear-ease) both; }
 .gooey-particle, .gooey-point { display: block; width: 20px; height: 20px; border-radius: 50%; transform-origin: center; }
 .gooey-particle { position: absolute; top: calc(50% - 10px); left: calc(50% - 10px); opacity: 0; animation: gooey-particle var(--time) ease 1 -350ms; }
@@ -50,9 +50,9 @@
   .gooey-nav-container.main-nav a { min-height: 38px; padding: 8px 11px; }
 }
 @media (max-width: 560px) {
-  .site-header:has(.gooey-nav-container) { min-height: 70px; height: auto; padding-block: 14px; gap: 10px; }
+  .site-header:has(.gooey-nav-container) { min-height: 64px; height: auto; padding-block: 10px; gap: 8px; }
   .gooey-nav-container.main-nav {
-    font-size: 12px;
+    font-size: 11.5px;
     min-width: 0;
     flex: 1 1 auto;
     overflow-x: auto;
@@ -60,10 +60,12 @@
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
     padding-block: 4px;
+    mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
   }
   .gooey-nav-container.main-nav::-webkit-scrollbar { display: none; }
-  .gooey-nav-container ul { flex-wrap: nowrap; width: max-content; gap: 4px; justify-content: flex-start; margin-left: auto; }
-  .gooey-nav-container.main-nav a { min-height: 34px; padding: 6px 11px; }
+  .gooey-nav-container ul { flex-wrap: nowrap; width: max-content; gap: 2px; justify-content: flex-start; margin-left: 0; padding-right: 16px; }
+  .gooey-nav-container.main-nav a { min-height: 32px; padding: 5px 9px; }
 }
 @media (max-width: 360px) {
   .gooey-nav-container.main-nav { font-size: 11px; }

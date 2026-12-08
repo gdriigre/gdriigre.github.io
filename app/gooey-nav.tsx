@@ -27,6 +27,8 @@ export default function GooeyNav() {
   const containerRef = useRef<HTMLElement>(null);
   const linksRef = useRef<(HTMLAnchorElement | null)[]>([]);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const clickLockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const clickLockedRef = useRef(false);
   const burstRef = useRef(0);
   const reducedMotion = useRef(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -46,16 +48,49 @@ export default function GooeyNav() {
     };
     const syncHash = () => {
       const index = items.findIndex(item => item.href === window.location.hash);
-      setActiveIndex(index < 0 ? 0 : index);
+      if (index >= 0) setActiveIndex(index);
     };
+
+    let scrollRaf = 0;
+    const syncScrollSpy = () => {
+      scrollRaf = 0;
+      if (clickLockedRef.current) return;
+
+      const marker = window.innerHeight * 0.34;
+      let nextIndex = 0;
+      for (let i = 0; i < items.length; i += 1) {
+        const id = items[i].href.slice(1);
+        const section = document.getElementById(id);
+        if (!section) continue;
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= marker) {
+          nextIndex = i;
+        }
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        nextIndex = items.length - 1;
+      }
+      setActiveIndex(prev => (prev === nextIndex ? prev : nextIndex));
+    };
+
+    const onScroll = () => {
+      if (!scrollRaf) scrollRaf = window.requestAnimationFrame(syncScrollSpy);
+    };
+
     updatePreference();
     syncHash();
     preference.addEventListener('change', updatePreference);
     window.addEventListener('hashchange', syncHash);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
     return () => {
       preference.removeEventListener('change', updatePreference);
       window.removeEventListener('hashchange', syncHash);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
       if (timerRef.current) clearTimeout(timerRef.current);
+      if (clickLockTimerRef.current) clearTimeout(clickLockTimerRef.current);
     };
   }, []);
 
@@ -93,6 +128,11 @@ export default function GooeyNav() {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     if (activeIndex === index) return;
 
+    clickLockedRef.current = true;
+    if (clickLockTimerRef.current) clearTimeout(clickLockTimerRef.current);
+    clickLockTimerRef.current = setTimeout(() => {
+      clickLockedRef.current = false;
+    }, 750);
     const container = containerRef.current;
     if (container) {
       const root = container.getBoundingClientRect();

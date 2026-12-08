@@ -1,7 +1,9 @@
 'use client';
 
+/* oxlint-disable next/no-img-element */
 /* oxlint-disable jsx-a11y/media-has-caption -- AI showcase videos are short visual demos or include burned-in captions. */
-import { useRef, useState, type SyntheticEvent } from 'react';
+import { ChevronLeft, ChevronRight, Play, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 type VideoGroup = '全部' | '国风 3D' | '创意大片' | '情景对话' | '视觉特效';
 
@@ -115,19 +117,40 @@ const videos: AiVideoItem[] = [
 const filterGroups: VideoGroup[] = ['全部', '国风 3D', '创意大片', '情景对话', '视觉特效'];
 
 export function AiVideoGallery() {
-  const galleryRef = useRef<HTMLDivElement>(null);
   const [activeGroup, setActiveGroup] = useState<VideoGroup>('全部');
+  const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
 
   const visibleVideos = activeGroup === '全部' ? videos : videos.filter((video) => video.group === activeGroup);
+  const activeVideo = activeVideoIndex !== null ? visibleVideos[activeVideoIndex] ?? null : null;
 
-  function pauseOtherVideos(event: SyntheticEvent<HTMLVideoElement>) {
-    galleryRef.current?.querySelectorAll('video').forEach((video) => {
-      if (video !== event.currentTarget) video.pause();
-    });
-  }
+  useEffect(() => {
+    if (activeVideoIndex === null) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setActiveVideoIndex(null);
+        return;
+      }
+      if (event.key === 'ArrowRight') {
+        setActiveVideoIndex((prev) => (prev === null ? null : (prev + 1) % visibleVideos.length));
+        return;
+      }
+      if (event.key === 'ArrowLeft') {
+        setActiveVideoIndex((prev) => (prev === null ? null : (prev - 1 + visibleVideos.length) % visibleVideos.length));
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activeVideoIndex, visibleVideos.length]);
 
   function handleFilterChange(group: VideoGroup) {
-    galleryRef.current?.querySelectorAll('video').forEach((video) => video.pause());
+    setActiveVideoIndex(null);
     setActiveGroup(group);
   }
 
@@ -152,34 +175,112 @@ export function AiVideoGallery() {
         })}
       </nav>
 
-      <div className="ai-video-grid" ref={galleryRef} aria-label={`共 ${visibleVideos.length} 条 AI 视频作品`}>
+      <div className="ai-video-grid" aria-label={`共 ${visibleVideos.length} 条 AI 视频作品`}>
         {visibleVideos.map((video, index) => (
           <article className="ai-video-card" key={video.file}>
-            <div className="ai-video-frame">
-              {video.badge && <span className="ai-video-badge">{video.badge}</span>}
-              <video
-                controls
-                playsInline
-                preload="metadata"
-                poster={`/projects/ai-video/${video.file}.jpg`}
-                aria-label={`播放${video.title}`}
-                onPlay={pauseOtherVideos}
-              >
-                <source src={`/projects/ai-video/${video.file}.mp4`} type="video/mp4" />
-                你的浏览器暂不支持视频播放。
-              </video>
-            </div>
-            <div className="ai-video-info">
-              <div className="ai-video-meta">
-                <span>{String(index + 1).padStart(2, '0')} / {video.type}</span>
-                <span>{video.duration}</span>
-              </div>
-              <h3>{video.title}</h3>
-              <p>{video.description}</p>
-            </div>
+            <button
+              type="button"
+              className="ai-video-trigger"
+              onClick={() => setActiveVideoIndex(index)}
+              aria-haspopup="dialog"
+              aria-label={`播放 AI 视频：${video.title}（${video.duration}）`}
+            >
+              <span className="ai-video-frame">
+                {video.badge && <span className="ai-video-badge">{video.badge}</span>}
+                <span className="ai-video-duration-pill">{video.duration}</span>
+                <img
+                  src={`/projects/ai-video/${video.file}.jpg`}
+                  alt={`${video.title} 视频首帧预览`}
+                  loading="lazy"
+                  width="540"
+                  height="960"
+                />
+                <span className="ai-video-scrim" aria-hidden="true" />
+                <span className="ai-video-play-btn" aria-hidden="true">
+                  <Play size={22} fill="currentColor" />
+                </span>
+              </span>
+              <span className="ai-video-info">
+                <span className="ai-video-meta">
+                  <span>{String(index + 1).padStart(2, '0')} / {video.type}</span>
+                  <span className="ai-video-watch-cue">影院播放 ↗</span>
+                </span>
+                <strong>{video.title}</strong>
+                <span className="ai-video-desc">{video.description}</span>
+              </span>
+            </button>
           </article>
         ))}
       </div>
+
+      {activeVideo && activeVideoIndex !== null && (
+        <dialog className="ai-video-lightbox" open aria-modal="true" aria-labelledby="ai-video-modal-title">
+          <button
+            className="ai-video-lightbox-backdrop"
+            type="button"
+            tabIndex={-1}
+            onClick={() => setActiveVideoIndex(null)}
+            aria-label="关闭视频影院播放"
+          />
+          <button
+            className="ai-video-lightbox-close"
+            type="button"
+            onClick={() => setActiveVideoIndex(null)}
+            aria-label="关闭视频影院播放"
+          >
+            <X size={21} />
+          </button>
+          {visibleVideos.length > 1 && (
+            <button
+              className="ai-video-lightbox-nav is-prev"
+              type="button"
+              onClick={() => setActiveVideoIndex((activeVideoIndex - 1 + visibleVideos.length) % visibleVideos.length)}
+              aria-label="上一条视频"
+            >
+              <ChevronLeft size={24} />
+            </button>
+          )}
+          <div className="ai-video-lightbox-shell">
+            <div className="ai-video-cinema-card">
+              <div className="ai-video-cinema-player">
+                <video
+                  key={activeVideo.file}
+                  controls
+                  autoPlay
+                  playsInline
+                  preload="auto"
+                  poster={`/projects/ai-video/${activeVideo.file}.jpg`}
+                  aria-label={`正在播放：${activeVideo.title}`}
+                >
+                  <source src={`/projects/ai-video/${activeVideo.file}.mp4`} type="video/mp4" />
+                  你的浏览器暂不支持视频播放。
+                </video>
+              </div>
+              <div className="ai-video-cinema-copy">
+                <div className="ai-video-cinema-badges">
+                  <span>{String(activeVideoIndex + 1).padStart(2, '0')} / {String(visibleVideos.length).padStart(2, '0')}</span>
+                  <span>{activeVideo.type}</span>
+                  <span>{activeVideo.duration}</span>
+                  {activeVideo.badge && <span className="is-new">{activeVideo.badge}</span>}
+                </div>
+                <h3 id="ai-video-modal-title">{activeVideo.title}</h3>
+                <p>{activeVideo.description}</p>
+                <p className="ai-video-cinema-tip">即梦 AI 生成实拍 · 支持键盘 ← / → 切换上一条或下一条</p>
+              </div>
+            </div>
+          </div>
+          {visibleVideos.length > 1 && (
+            <button
+              className="ai-video-lightbox-nav is-next"
+              type="button"
+              onClick={() => setActiveVideoIndex((activeVideoIndex + 1) % visibleVideos.length)}
+              aria-label="下一条视频"
+            >
+              <ChevronRight size={24} />
+            </button>
+          )}
+        </dialog>
+      )}
     </div>
   );
 }
